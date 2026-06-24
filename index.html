@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 ระบบตรวจวัดความชื้นต้นไม้ - Plant Humidity Monitor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🌿 ระบบตรวจวัดความชื้นต้นไม้</h1>
+            <p class="subtitle">Plant Humidity Real-time Monitor</p>
+        </header>
+
+        <!-- Main Dashboard -->
+        <div class="dashboard">
+            <!-- Left: Tree Character -->
+            <div class="plant-section">
+                <div class="tree-container">
+                    <svg class="tree-character" viewBox="0 0 200 250">
+                        <!-- Pot -->
+                        <ellipse cx="100" cy="230" rx="35" ry="12" fill="#D4A574" />
+                        <path d="M 65 230 L 70 200 L 130 200 L 135 230" fill="#C19A6B" stroke="#8B7355"
+                            stroke-width="2" />
+
+                        <!-- Soil -->
+                        <ellipse cx="100" cy="200" rx="32" ry="10" fill="#A0826D" />
+
+                        <!-- Stem -->
+                        <path d="M 100 195 Q 98 160 100 120" stroke="#7CB342" stroke-width="4" fill="none" />
+
+                        <!-- Left Branch -->
+                        <path d="M 100 150 Q 60 140 50 155" stroke="#7CB342" stroke-width="3" fill="none" />
+                        <!-- Left Leaves -->
+                        <ellipse cx="45" cy="165" rx="12" ry="18" fill="#AED581" transform="rotate(-45 45 165)" />
+                        <ellipse cx="55" cy="155" rx="10" ry="16" fill="#9CCC65" transform="rotate(-30 55 155)" />
+                        <ellipse cx="65" cy="150" rx="11" ry="17" fill="#8BC34A" transform="rotate(-15 65 150)" />
+
+                        <!-- Right Branch -->
+                        <path d="M 100 150 Q 140 140 150 155" stroke="#7CB342" stroke-width="3" fill="none" />
+                        <!-- Right Leaves -->
+                        <ellipse cx="155" cy="165" rx="12" ry="18" fill="#AED581" transform="rotate(45 155 165)" />
+                        <ellipse cx="145" cy="155" rx="10" ry="16" fill="#9CCC65" transform="rotate(30 145 155)" />
+                        <ellipse cx="135" cy="150" rx="11" ry="17" fill="#8BC34A" transform="rotate(15 135 150)" />
+
+                        <!-- Top Leaves -->
+                        <ellipse cx="100" cy="110" rx="10" ry="15" fill="#9CCC65" />
+                        <ellipse cx="95" cy="100" rx="9" ry="14" fill="#8BC34A" />
+                        <ellipse cx="105" cy="100" rx="9" ry="14" fill="#8BC34A" />
+
+                        <!-- Eyes -->
+                        <circle class="tree-eye left-eye" cx="85" cy="120" r="5" fill="#333" />
+                        <circle class="tree-eye right-eye" cx="115" cy="120" r="5" fill="#333" />
+                        <circle class="tree-pupil left-pupil" cx="85" cy="120" r="2.5" fill="#fff" />
+                        <circle class="tree-pupil right-pupil" cx="115" cy="120" r="2.5" fill="#fff" />
+
+                        <!-- Mouth -->
+                        <path class="tree-mouth" d="M 95 135 Q 100 140 105 135" stroke="#333" stroke-width="2"
+                            fill="none" />
+
+                        <!-- Tear Drop (สำหรับ sad state) -->
+                        <path class="tear-drop" d="M 85 127 Q 84 132 85 137" stroke="#87CEEB" stroke-width="1.5"
+                            fill="none" opacity="0" />
+                    </svg>
+                </div>
+
+                <!-- Tree Emotion Status -->
+                <div class="emotion-display">
+                    <p class="emotion-label">สถานะต้นไม้:</p>
+                    <p class="emotion-status" id="treeEmotion">😊 สุขสุขแล้ว</p>
+                </div>
+
+                <!-- Interaction Tips -->
+                <div class="interaction-tips">
+                    <p>💚 คลิกต้นไม้เพื่อเล่นด้วย! 🎪</p>
+                </div>
+            </div>
+
+            <!-- Right: Metrics Panel -->
+            <div class="metrics-section">
+                <!-- Humidity Gauge -->
+                <div class="gauge-container">
+                    <h3>📊 ความชื้นของดิน</h3>
+                    <div class="gauge-wrapper">
+                        <svg class="gauge" viewBox="0 0 200 110">
+                            <!-- Gauge background -->
+                            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#e0e0e0" stroke-width="12" />
+
+                            <!-- Dry zone (red) -->
+                            <path d="M 20 100 A 80 80 0 0 1 60 30" fill="none" stroke="#ff7043" stroke-width="12"
+                                class="gauge-dry" />
+
+                            <!-- Normal zone (green) -->
+                            <path d="M 60 30 A 80 80 0 0 1 140 30" fill="none" stroke="#81c784" stroke-width="12"
+                                class="gauge-normal" />
+
+                            <!-- Wet zone (blue) -->
+                            <path d="M 140 30 A 80 80 0 0 1 180 100" fill="none" stroke="#64b5f6" stroke-width="12"
+                                class="gauge-wet" />
+
+                            <!-- Needle -->
+                            <g class="gauge-needle" transform="translate(100, 100)">
+                                <line x1="0" y1="0" x2="0" y2="-75" stroke="#333" stroke-width="3"
+                                    stroke-linecap="round" />
+                                <circle cx="0" cy="0" r="5" fill="#333" />
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="humidity-display">
+                        <p class="humidity-value"><span id="humidityValue">65</span>%</p>
+                        <p class="humidity-label" id="humidityStatus">พอเหมาะ 🟢</p>
+                    </div>
+                </div>
+
+                <!-- Happiness Gauge -->
+                <div class="happiness-container">
+                    <h3>😊 ความสุข</h3>
+                    <div class="happiness-bar-wrapper">
+                        <div class="happiness-bar" id="happinessBar"></div>
+                    </div>
+                    <p class="happiness-value"><span id="happinessValue">60</span>/100</p>
+                </div>
+
+                <!-- Daily Check-in -->
+                <div class="checkin-container">
+                    <h3>✅ เช็คอินประจำวัน</h3>
+                    <button class="checkin-button" id="checkinBtn" disabled>
+                        ⏳ รอความชื้นเพิ่มขึ้น...
+                    </button>
+                    <p class="checkin-message" id="checkinMessage">เมื่อความชื้นเพิ่มขึ้นอย่างชัดเจนจะเช็คอินอัตโนมัติ
+                    </p>
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-label">ครั้งเล่น</span>
+                        <span class="stat-value" id="interactionCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">ค่าสูงสุด</span>
+                        <span class="stat-value" id="maxHumidity">85%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">ค่าต่ำสุด</span>
+                        <span class="stat-value" id="minHumidityDisplay">30%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mini Game Section -->
+        <div class="game-section">
+            <h2>🎮 เกมตีวัชพืช</h2>
+            <div class="game-info">
+                <p>คลิกบนตัววัชพืชเพื่อเพิ่มคะแนนความสุข! ⏱️ <span id="gameTimer">30</span>s</p>
+            </div>
+            <div class="game-container" id="gameContainer">
+                <p class="game-placeholder">กดปุ่ม "เริ่มเกม" เพื่อเล่น</p>
+            </div>
+            <button class="game-button" id="startGameBtn">🎮 เริ่มเกม</button>
+            <p class="game-score">คะแนน: <span id="gameScore">0</span></p>
+        </div>
+
+        <!-- Real-time Connection Status -->
+        <div class="connection-status">
+            <span class="status-dot" id="statusDot"></span>
+            <span class="status-text" id="statusText">Mock Data Mode</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
